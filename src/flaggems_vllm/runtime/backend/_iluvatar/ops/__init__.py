@@ -51,3 +51,10 @@ __all__ = [
     "scaled_int8_quant",
     "topk_softplus_sqrt",
 ]
+# Install the Iluvatar FP64 dispatch for batch_shard._pack_logprobs_kernel; delegate other dtypes to the original implementation.
+# Import the module to avoid registering the installer function as a top-level operator.
+from flaggems_vllm.runtime.backend._iluvatar import (
+    private_kernel_registration,
+)
+
+private_kernel_registration.install_pack_logprobs_override()
